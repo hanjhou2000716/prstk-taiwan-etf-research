@@ -36628,6 +36628,22 @@
         "reason": "daily accrual",
         "signal": "daily accrual",
         "amount": 0.00010597621998358274
+      },
+      {
+        "date": "2026-12-18",
+        "strategy": "pledge_006208_once",
+        "asset": "financing",
+        "action": "INTEREST",
+        "quantity": null,
+        "price": null,
+        "gross_amount": 0.00010599009782191392,
+        "transaction_fee": 0.0,
+        "tax": 0.0,
+        "slippage": 0.0,
+        "financing_cost": 0.00010599009782191392,
+        "reason": "daily accrual",
+        "signal": "daily accrual",
+        "amount": 0.00010599009782191392
       }
     ]
   },
@@ -77740,14 +77756,30 @@
         "reason": "daily accrual",
         "signal": "daily accrual",
         "amount": 0.00023863643403594013
+      },
+      {
+        "date": "2026-12-18",
+        "strategy": "pledge_006208_dynamic",
+        "asset": "financing",
+        "action": "INTEREST",
+        "quantity": null,
+        "price": null,
+        "gross_amount": 0.00023866768404515914,
+        "transaction_fee": 0.0,
+        "tax": 0.0,
+        "slippage": 0.0,
+        "financing_cost": 0.00023866768404515914,
+        "reason": "daily accrual",
+        "signal": "daily accrual",
+        "amount": 0.00023866768404515914
       }
     ]
   },
   "pledge_00685L_buy_006208": {
-    "margin_calls": 2287,
+    "margin_calls": 2288,
     "borrow_events": 2,
     "repay_events": 2,
-    "liquidation_events": 2286,
+    "liquidation_events": 2287,
     "ledger": [
       {
         "date": "2017-04-05",
@@ -151012,14 +151044,46 @@
         "reason": "forced liquidation threshold",
         "signal": "forced liquidation",
         "amount": 0.0
+      },
+      {
+        "date": "2026-12-18",
+        "strategy": "pledge_00685L_buy_006208",
+        "asset": "financing",
+        "action": "INTEREST",
+        "quantity": null,
+        "price": null,
+        "gross_amount": 7.680044326152802e-08,
+        "transaction_fee": 0.0,
+        "tax": 0.0,
+        "slippage": 0.0,
+        "financing_cost": 7.680044326152802e-08,
+        "reason": "daily accrual",
+        "signal": "daily accrual",
+        "amount": 7.680044326152802e-08
+      },
+      {
+        "date": "2026-12-18",
+        "strategy": "pledge_00685L_buy_006208",
+        "asset": "target",
+        "action": "LIQUIDATION",
+        "quantity": 0.0,
+        "price": 202.55,
+        "gross_amount": 0.0,
+        "transaction_fee": 0.0,
+        "tax": 0.0,
+        "slippage": 0.0,
+        "financing_cost": 0.0,
+        "reason": "forced liquidation threshold",
+        "signal": "forced liquidation",
+        "amount": 0.0
       }
     ]
   },
   "pledge_00685L_buy_00685L": {
-    "margin_calls": 2287,
+    "margin_calls": 2288,
     "borrow_events": 2,
     "repay_events": 2,
-    "liquidation_events": 2286,
+    "liquidation_events": 2287,
     "ledger": [
       {
         "date": "2017-04-05",
@@ -224276,6 +224340,38 @@
         "action": "LIQUIDATION",
         "quantity": 0.0,
         "price": 7.68,
+        "gross_amount": 0.0,
+        "transaction_fee": 0.0,
+        "tax": 0.0,
+        "slippage": 0.0,
+        "financing_cost": 0.0,
+        "reason": "forced liquidation threshold",
+        "signal": "forced liquidation",
+        "amount": 0.0
+      },
+      {
+        "date": "2026-12-18",
+        "strategy": "pledge_00685L_buy_00685L",
+        "asset": "financing",
+        "action": "INTEREST",
+        "quantity": null,
+        "price": null,
+        "gross_amount": 3.2097287143451946e-07,
+        "transaction_fee": 0.0,
+        "tax": 0.0,
+        "slippage": 0.0,
+        "financing_cost": 3.2097287143451946e-07,
+        "reason": "daily accrual",
+        "signal": "daily accrual",
+        "amount": 3.2097287143451946e-07
+      },
+      {
+        "date": "2026-12-18",
+        "strategy": "pledge_00685L_buy_00685L",
+        "asset": "target",
+        "action": "LIQUIDATION",
+        "quantity": 0.0,
+        "price": 7.66,
         "gross_amount": 0.0,
         "transaction_fee": 0.0,
         "tax": 0.0,
