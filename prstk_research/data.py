@@ -225,7 +225,8 @@ def download_month(
 ) -> Path:
     raw_dir.mkdir(parents=True, exist_ok=True)
     path = raw_dir / f"{symbol}_{year:04d}-{month:02d}.json"
-    as_of = today or date.today()
+    session = os.getenv("PRSTK_SESSION")
+    as_of = today or (date.fromisoformat(session) if session else date.today())
     is_current_month = (year, month) == (as_of.year, as_of.month)
     if (
         path.exists()
@@ -239,7 +240,11 @@ def download_month(
     # older months, while this official parameter order returns JSON directly.
     params = urlencode({"stockNo": symbol, "date": f"{year:04d}{month:02d}01", "response": "json"})
     errors = []
-    for endpoint in TWSE_ENDPOINTS:
+    required = as_of if session and is_current_month else None
+    queries = [params]
+    if required and required.day != 1:
+        queries.insert(0, urlencode({"stockNo": symbol, "date": required.strftime("%Y%m%d"), "response": "json"}))
+    for endpoint, params in [(url, q) for q in queries for url in TWSE_ENDPOINTS]:
         try:
             payload = _download_endpoint(
                 endpoint,
@@ -252,6 +257,10 @@ def download_month(
             )
             # _download_endpoint validates before returning. Keep the write as
             # the final operation so malformed/error responses never become raw data.
+            if required:
+                roc = f"{required.year-1911}/{required:%m/%d}"
+                if not any(row and row[0] == roc for row in json.loads(payload.decode("utf-8-sig")).get("data", [])):
+                    raise RuntimeError(f"{symbol} missing {roc}")
             _atomic_write(path, payload)
             time.sleep(pause)
             return path

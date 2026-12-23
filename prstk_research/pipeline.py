@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, csv, json
+import argparse, csv, json, os
 from datetime import date, datetime
 from pathlib import Path
 from .data import (corporate_action_summary, download_month, download_vix, normalize, normalize_vix,
@@ -40,7 +40,7 @@ def run(download=False):
     cfg = load_json(ROOT / "config/research.json")
     instruments = load_json(ROOT / "config/instruments.json")
     start = date.fromisoformat(cfg["start_date"])
-    end = date.fromisoformat(cfg["end_date"]) if cfg["end_date"] else date.today()
+    end = date.fromisoformat(cfg["end_date"]) if cfg["end_date"] else date.fromisoformat(os.getenv("PRSTK_SESSION", str(date.today())))
     raw, processed = ROOT / "data/raw/twse", ROOT / "data/processed"
     validation = ROOT / "artifacts/validation"
     back, metrics_dir = ROOT / "artifacts/backtests", ROOT / "artifacts/metrics"
@@ -63,6 +63,8 @@ def run(download=False):
         actions = actions_config.get(symbol, [])
         with (processed / f"{symbol}.csv").open(encoding="utf-8", newline="") as stream:
             normalized_rows = list(csv.DictReader(stream))
+        if os.getenv("PRSTK_SESSION") and normalized_rows[-1]["date"] != end.isoformat():
+            raise RuntimeError(f"{symbol} missing official close {end}")
         corporate_action_report[symbol] = corporate_action_summary(symbol, actions, normalized_rows)
         report = validate_csv(processed / f"{symbol}.csv")
         validation.mkdir(parents=True, exist_ok=True)
