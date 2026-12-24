@@ -25,6 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A delayed schedule or rerun must start from the current data commit.
+          ref: main
+          fetch-depth: 0
+      - name: Reject stale workflow or research code
+        run: git diff --quiet "$GITHUB_SHA" HEAD -- prstk_research config .github/workflows/research-pipeline.yml .github/workflows/deploy-pages.yml
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Resolve last closed Taiwan session
@@ -52,14 +58,19 @@ jobs:
       - name: Check strategy coverage before publication
         run: |
           python - <<'PY'
-          import os,csv,pathlib
-          files=list(pathlib.Path('artifacts/backtests').glob('*.csv'))
-          assert len(files)>=12, len(files)
+          import os,csv,json,pathlib
+          target=os.environ['PRSTK_SESSION']
+          manifest=json.loads(pathlib.Path('artifacts/manifests/manifest.json').read_text(encoding='utf-8'))
+          assert manifest['data_end_date']==target, (manifest['data_end_date'],target)
+          files=sorted(pathlib.Path('artifacts/backtests').glob('*.csv'))
+          existing={p.name for p in pathlib.Path('site/data/backtests').glob('*.csv')}
+          missing=existing-{p.name for p in files}
+          assert len(files)>=12 and not missing, (len(files),sorted(missing))
           for p in files:
               with p.open(encoding='utf-8-sig') as f:
                   last=list(csv.reader(f))[-1][0]
               print(p,last)
-              assert last==os.environ['PRSTK_SESSION'], (p,last)
+              assert last==target, (p,last)
           PY
       - uses: actions/upload-artifact@v4
         with:
