@@ -37,6 +37,7 @@ jobs:
       - name: V0.6 compatibility and V0.7.1 financial release gate
         run: |
           npm ci
+          npm audit --audit-level=high
           python -m pip install pytest==8.3.4 pypdf==6.1.3 pymupdf==1.26.5 fonttools==4.67.0
           python -m pytest --basetemp /tmp/prstk-pytest
           npm run fonts:lpos
