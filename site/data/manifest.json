@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T17:24:02.468698Z",
+  "generated_at_utc": "2026-12-25T15:50:11.632419Z",
   "files": [
     {
       "path": "data/raw/twse/00631L_2015-07.json",
@@ -3208,13 +3208,13 @@
     },
     {
       "path": "data/raw/vix/VIX_History.csv",
-      "bytes": 476287,
-      "sha256": "3fdd66aef42810429c456fee4b8e48dc78909329f7129c5d35cb265f564f6baf"
+      "bytes": 476338,
+      "sha256": "2613ceff9a2d3158d7a2ef0eb60f8202ae67e410cad627e13de19005b4d42354"
     },
     {
       "path": "data/processed/vix.csv",
-      "bytes": 167218,
-      "sha256": "0f8c24074224e5d47fbc3c8d80fbdb74350950f6fc52daf156392e530c9b3af5"
+      "bytes": 167236,
+      "sha256": "65ca33f6de14b3dae1238b91091557b05b480fe3068d9b959c1cc4ccaff0f988"
     },
     {
       "path": "data/processed/0050.csv",
