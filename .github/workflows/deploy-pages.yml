@@ -141,9 +141,15 @@ jobs:
           python scripts/lpos_v07_pdf_check.py artifacts/lpos-v07/representative-report.pdf
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: {path: artifacts/reports}
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: artifacts/reports
+      - name: Allow Pages artifact metadata to propagate
+        run: sleep 15
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Smoke test published site
         run: |
           set -euo pipefail
@@ -193,7 +199,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lpos-v07-browser-and-pdf-evidence
+          name: lpos-v07-browser-and-pdf-evidence-${{ github.run_attempt }}
           path: |
             artifacts/lpos-v06
             artifacts/lpos-v07

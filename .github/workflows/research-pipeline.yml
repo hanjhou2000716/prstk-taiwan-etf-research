@@ -74,7 +74,8 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: prstk-research-artifacts
+          # Each workflow attempt retains its own reproducible output.
+          name: prstk-research-artifacts-${{ github.run_attempt }}
           path: artifacts/
       - name: Sync generated data into site snapshot
         run: |
